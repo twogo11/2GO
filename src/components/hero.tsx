@@ -63,7 +63,7 @@ export function Hero() {
 
   return (
     // Энд bg-white болгож өөрчлөв. Мөн p-4 ашиглан бүх талаас нь зай авсан.
-    <section className="relative w-full h-[85vh] min-h-[500px] bg-white p-4 select-none overflow-hidden">
+    <section className="relative w-full h-[55vh] min-h-[340px] sm:min-h-[400px] bg-white p-2 sm:p-4 select-none overflow-hidden">
       
       {/* Слайдерын контейнер: rounded-2xl-ээр буланг дугуйлсан */}
       <div className="relative w-full h-full overflow-hidden rounded-2xl shadow-sm">
@@ -73,9 +73,9 @@ export function Hero() {
         />
         <div className="absolute inset-0 bg-black/30" />
 
-        <div className="absolute inset-0 flex items-end justify-between p-8 md:p-16 max-w-7xl mx-auto pb-24">
+        <div className="absolute inset-0 flex items-end justify-between p-4 sm:p-8 md:p-16 max-w-7xl mx-auto pb-16 sm:pb-24">
           <div className="max-w-2xl text-white">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-wide uppercase mb-4 drop-shadow-lg">
+            <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold tracking-wide uppercase mb-2 sm:mb-4 drop-shadow-lg">
               {slides[currentIndex].title}
             </h1>
             <p className="text-sm md:text-base text-gray-200 mb-6 drop-shadow-md max-w-xl">

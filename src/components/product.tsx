@@ -6,6 +6,7 @@ import {
   ChevronRight, 
   Star 
 } from 'lucide-react';
+import { useCart } from "@/context/cart-context";
 
 interface ColorVariant {
   name: string;
@@ -41,6 +42,7 @@ const colorVariants: ColorVariant[] = [
 export function Product() {
   const [selectedImageIndex, setSelectedImageIndex] = useState<number>(0);
   const [selectedColor, setSelectedColor] = useState<string>('gold');
+  const { addItem } = useCart();
 
   const productSpecs: ProductSpecification[] = [
     { label: 'Driver size', value: '40mm' },
@@ -65,18 +67,18 @@ export function Product() {
                 className="max-h-[75%] max-w-[75%] object-contain mix-blend-multiply transition-transform duration-300"
               />
 
-              {/* Зүүн/Баруун сумнууд (Зөвхөн hover үед харагдана) */}
+              {/* Зүүн/Баруун сумнууд (Mobile дээр үргэлж харагдана) */}
               <button 
                 onClick={() => setSelectedImageIndex(prev => prev > 0 ? prev - 1 : productImages.length - 1)}
-                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center text-gray-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white"
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm w-11 h-11 rounded-full flex items-center justify-center text-gray-800 shadow-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200 hover:bg-white"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-5 w-5" />
               </button>
               <button 
                 onClick={() => setSelectedImageIndex(prev => prev < productImages.length - 1 ? prev + 1 : 0)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm w-9 h-9 rounded-full flex items-center justify-center text-gray-800 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-white"
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 backdrop-blur-sm w-11 h-11 rounded-full flex items-center justify-center text-gray-800 shadow-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200 hover:bg-white"
               >
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-5 w-5" />
               </button>
             </div>
 
@@ -145,7 +147,19 @@ export function Product() {
 
             {/* Сагсанд хийх товч */}
             <div className="pt-2">
-              <button className="w-full bg-black hover:bg-gray-900 text-white text-[14px] font-medium py-4 rounded-lg transition-colors tracking-wide">
+              <button
+                onClick={() =>
+                  addItem({
+                    productId: "sonicpulse-flow-harmony",
+                    name: `SonicPulse Flow Harmony (${colorVariants.find(c => c.key === selectedColor)?.name})`,
+                    image: productImages[0],
+                    price: 999.00,
+                    quantity: 1,
+                    color: colorVariants.find(c => c.key === selectedColor)?.name,
+                  })
+                }
+                className="w-full bg-black hover:bg-gray-900 text-white text-[14px] font-medium py-4 rounded-lg transition-colors tracking-wide"
+              >
                 Add to Cart — $999.00
               </button>
               <p className="text-[11px] text-gray-400 text-center mt-3">Complimentary shipping & 2-year warranty included.</p>
