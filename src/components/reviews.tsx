@@ -149,7 +149,7 @@ export function Reviews() {
             Customer Reviews
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 mb-4">
-            What Our Customers Say
+            Авсан хүмүүсийн сэтгэгдэл
           </h2>
           <p className="text-gray-500 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
             Real feedback from real people who use ChromaBuds Pro every day.

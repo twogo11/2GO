@@ -210,7 +210,7 @@ export default function CheckoutPage() {
                   Processing...
                 </>
               ) : (
-                `Place Order — $${total.toFixed(2)}`
+                `Place Order — ₮${total.toFixed(2)}`
               )}
             </button>
           </form>
@@ -233,7 +233,7 @@ export default function CheckoutPage() {
                         {item.color && ` • ${item.color}`}
                         {item.connector && ` • ${item.connector.toUpperCase()}`}
                       </p>
-                      <p className="text-sm font-bold text-zinc-900 mt-0.5">${(item.price * item.quantity).toFixed(2)}</p>
+                      <p className="text-sm font-bold text-zinc-900 mt-0.5">₮{(item.price * item.quantity).toFixed(2)}</p>
                     </div>
                   </div>
                 ))}
@@ -244,12 +244,12 @@ export default function CheckoutPage() {
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between text-zinc-500">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-zinc-900">${subtotal.toFixed(2)}</span>
+                  <span className="font-semibold text-zinc-900">₮{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-zinc-500">
                   <span>Shipping</span>
                   <span className="font-semibold text-zinc-900">
-                    {shipping === 0 ? <span className="text-emerald-600">Free</span> : `$${shipping.toFixed(2)}`}
+                    {shipping === 0 ? <span className="text-emerald-600">Free</span> : `₮${shipping.toFixed(2)}`}
                   </span>
                 </div>
               </div>
@@ -258,7 +258,7 @@ export default function CheckoutPage() {
 
               <div className="flex justify-between text-base">
                 <span className="font-bold text-zinc-900">Total</span>
-                <span className="font-extrabold text-zinc-900">${total.toFixed(2)}</span>
+                <span className="font-extrabold text-zinc-900">₮{total.toFixed(2)}</span>
               </div>
 
               <div className="space-y-2 pt-1">
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex items-center gap-2 text-xs text-zinc-400">
                   <Truck size={14} className="shrink-0" />
-                  <span>Free shipping on orders over $100</span>
+                  <span>Free shipping on orders over ₮100</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-zinc-400">
                   <RotateCcw size={14} className="shrink-0" />

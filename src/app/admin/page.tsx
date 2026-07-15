@@ -436,7 +436,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 {stat.label}
               </p>
               <p className="text-2xl sm:text-3xl font-bold tracking-tight">
-                {stat.label === "Revenue" ? `$${revenue.toFixed(0)}` : stat.value}
+                {stat.label === "Revenue" ? `₮${revenue.toFixed(0)}` : stat.value}
               </p>
             </div>
           ))}
@@ -458,7 +458,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             </div>
             <div className="text-right">
               <p className="text-lg font-bold text-emerald-600">
-                ${revenue.toFixed(2)}
+                ₮{revenue.toFixed(2)}
               </p>
               <p className="text-[11px] text-zinc-400">total revenue</p>
             </div>
@@ -626,7 +626,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                         {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                       </span>
                       <span className="text-sm font-bold text-zinc-900 tabular-nums">
-                        ${order.total.toFixed(2)}
+                        ₮{order.total.toFixed(2)}
                       </span>
                       <ChevronDown
                         size={16}
@@ -702,7 +702,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                                   {item.name}
                                 </p>
                                 <p className="text-xs text-zinc-400 mt-0.5">
-                                  Qty: {item.quantity} × ${item.price.toFixed(2)}
+                                  Qty: {item.quantity} × ₮{item.price.toFixed(2)}
                                   {item.color && (
                                     <>
                                       {" "}
@@ -720,7 +720,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                                 </p>
                               </div>
                               <p className="text-sm font-bold text-zinc-900 tabular-nums">
-                                ${(item.price * item.quantity).toFixed(2)}
+                                ₮{(item.price * item.quantity).toFixed(2)}
                               </p>
                             </div>
                           ))}
@@ -737,7 +737,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                           <div className="flex justify-between text-sm text-zinc-500">
                             <span>Subtotal</span>
                             <span className="font-medium tabular-nums">
-                              ${order.subtotal.toFixed(2)}
+                              ₮{order.subtotal.toFixed(2)}
                             </span>
                           </div>
                           <div className="flex justify-between text-sm text-zinc-500">
@@ -746,7 +746,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                               {order.shipping === 0 ? (
                                 <span className="text-emerald-600">Free</span>
                               ) : (
-                                `$${order.shipping.toFixed(2)}`
+                                `₮${order.shipping.toFixed(2)}`
                               )}
                             </span>
                           </div>
@@ -754,14 +754,14 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                             <div className="flex justify-between text-sm text-emerald-600">
                               <span>Discount</span>
                               <span className="font-medium">
-                                -${order.discount.toFixed(2)}
+                                -₮{order.discount.toFixed(2)}
                               </span>
                             </div>
                           )}
                           <div className="flex justify-between text-sm font-bold text-zinc-900 pt-2 border-t border-zinc-200">
                             <span>Total</span>
                             <span className="tabular-nums">
-                              ${order.total.toFixed(2)}
+                              ₮{order.total.toFixed(2)}
                             </span>
                           </div>
                         </div>

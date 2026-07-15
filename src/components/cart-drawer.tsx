@@ -72,7 +72,7 @@ export function CartDrawer() {
                     {item.connector && ` • ${item.connector.toUpperCase()}`}
                   </p>
                   <p className="text-sm font-semibold text-zinc-900 mt-1">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    ₮{(item.price * item.quantity).toFixed(2)}
                   </p>
 
                   {/* Quantity controls */}
@@ -117,7 +117,7 @@ export function CartDrawer() {
             <div className="flex items-center justify-between text-sm">
               <span className="text-zinc-500 font-medium">Subtotal</span>
               <span className="text-base font-bold text-zinc-900">
-                ${subtotal.toFixed(2)}
+                  ₮{subtotal.toFixed(2)}
               </span>
             </div>
             <p className="text-[11px] text-zinc-400">

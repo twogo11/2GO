@@ -27,3 +27,24 @@ export interface OrderItem {
   connector?: string;
   image: string;
 }
+
+export interface Product {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  brand: string;
+  category: string;
+  price: number;
+  originalPrice?: number;
+  salePrice?: number;
+  discount?: number;
+  images: string[];
+  colors: { name: string; image: string; available: boolean; key: string }[];
+  features: { title: string; desc: string }[];
+  specifications: { label: string; value: string }[];
+  rating: number;
+  reviewCount: number;
+  stockCount: number;
+  slug: string;
+}

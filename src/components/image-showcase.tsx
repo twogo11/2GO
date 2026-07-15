@@ -57,11 +57,11 @@ export function ImageShowcase() {
         <div className="text-center mb-12 md:mb-16 space-y-4">
           <h2 className="scroll-fade text-3xl md:text-5xl font-bold tracking-tight text-gray-900 transition-all duration-700"
               style={{ opacity: 0, transform: 'translateY(30px)' }}>
-            Discover Premium Sound
+            Төгс дуугаралтыг мэдэр
           </h2>
           <p className="scroll-fade text-gray-500 text-sm md:text-base max-w-xl mx-auto leading-relaxed transition-all duration-700 delay-200"
              style={{ opacity: 0, transform: 'translateY(30px)' }}>
-            Engineered for those who demand the extraordinary. Every detail refined for pure audio excellence.
+            Ямагт ер бусын, гойд онцгойг эрэлхийлэгчдэд зориулан бүтээв. Хамгийн цэвэр, тунгалаг дуугаралтыг цогцлоохын тулд деталь бүрийг нарийн уран хийцээр урлав.
           </p>
         </div>
 
@@ -87,9 +87,9 @@ export function ImageShowcase() {
         {/* Feature highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 md:mt-20">
           {[
-            { title: 'Crystal Clarity', desc: 'Immersive sound that brings every note to life with stunning precision and depth.' },
-            { title: 'Premium Build', desc: 'Crafted with premium materials for lasting durability and timeless elegance.' },
-            { title: 'Wireless Freedom', desc: 'Cutting-edge wireless technology for seamless, uninterrupted listening.' },
+            { title: 'Болор мэт тунгалаг', desc: 'Нот бүрийг гайхалтай нарийн, гүн чанартайгаар амилуулж, яг л дэргэдээс нь сонсож буй мэт бодит мэдрэмжийг бэлэглэнэ.' },
+            { title: 'Дээд зэрэглэлийн хийц', desc: 'Цаг хугацааны сорилтыг давах бат бөх чанар, хэзээ ч хуучрашгүй эрхэмсэг хэв маягийг цогцлоосон дээд зэргийн материалаар урлав.' },
+            { title: 'Утасгүй эрх чөлөө', desc: 'Ямар ч саадгүй, тасралтгүй сонсох дээд зэргийн тав тухыг хамгийн сүүлийн үеийн дэвшилтэт утасгүй технологиор шийджээ.' },
           ].map((feature, i) => (
             <div
               key={i}

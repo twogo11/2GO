@@ -13,11 +13,11 @@ export default function ChromaBudsPage() {
   const { addItem } = useCart();
 
   const productImages = [
-    'https://res.cloudinary.com/do7jyitxi/image/upload/v1783949281/732f34acffe20638f5581655f1c69188_ih8vql.jpg',
-    'https://res.cloudinary.com/do7jyitxi/image/upload/v1783949281/e1b565d1d55ac938690ae882ef2e09af_gqtuox.jpg',
-    'https://res.cloudinary.com/do7jyitxi/image/upload/v1783949281/ea3a2502cd9bb1247607d0a5af98d58c_hz1p7p.jpg',
-    'https://res.cloudinary.com/do7jyitxi/image/upload/v1783949281/70767da20686b10da517732e069c8682_vz7jq6.jpg',
-    'https://res.cloudinary.com/do7jyitxi/image/upload/v1783945941/Screenshot_2026-07-13-20-27-37-154_com.pinterest_1783945890068edit_xlcek9.jpg'
+    'https://res.cloudinary.com/do7jyitxi/image/upload/v1784138251/Screenshot_2026-07-15-00-22-08-334_1784046492498edit_p5tcdp.jpg',
+    'https://res.cloudinary.com/do7jyitxi/image/upload/v1784138251/Screenshot_2026-07-15-00-22-22-040_com.android.chrome-edit_srxtvu.jpg',
+    'https://res.cloudinary.com/do7jyitxi/image/upload/v1784138251/Screenshot_2026-07-15-00-22-33-690_com.android.chrome-edit_q4ifjn.jpg',
+    'https://res.cloudinary.com/do7jyitxi/image/upload/v1784138252/Gemini_Generated_Image_uxb8k5uxb8k5uxb8_jrbia3.png',
+    'https://res.cloudinary.com/do7jyitxi/image/upload/v1783949281/ea3a2502cd9bb1247607d0a5af98d58c_hz1p7p.jpg'
   ];
 
   useEffect(() => {
@@ -46,28 +46,28 @@ export default function ChromaBudsPage() {
 
   const product = {
     name: 'CHROMA Wired Buds',
-    tagline: 'Premium wired earphones with studio-grade audio',
-    salePrice: '$29.99',
-    originalPrice: '$59.99',
+    tagline: 'Студийн түвшний цэвэр дуугаралтыг дээд зэрэглэлийн утастай чихэвчээр мэдэр',
+    salePrice: '₮29.99',
+    originalPrice: '₮59.99',
     discount: 50,
     rating: 4.9,
-    reviewCount: 8046,
+    reviewCount: 8,
     features: [
-      { title: 'Hi-Res Audio', desc: 'Studio-grade crystal clear analog sound with rich bass.' },
-      { title: 'Chromium Finish', desc: 'Premium chrome-plated design that turns heads.' },
-      { title: 'Zero Latency', desc: 'Perfect for gaming, videos, and live streaming.' },
-      { title: 'Ergonomic Fit', desc: 'Designed for all-day comfort, stays secure in ear.' },
-      { title: 'Built-in Mic', desc: 'Clear calling with inline remote control.' },
-      { title: 'No Charging', desc: 'Wired connection means unlimited playback.' }
+      { title: 'Hi-Res Audio', desc: 'Студийн чанарын болор мэт тунгалаг аналог дуугаралт болон баялаг, гүн басс.' },
+      { title: 'Chromium Finish', desc: 'Хүн бүрийн харцыг булаах дээд зэрэглэлийн хромоор бүрсэн чамин загвар.' },
+      { title: 'Zero Latency', desc: 'Тоглоом тоглох, видео үзэх болон шууд дамжуулалт хийхэд төгс зохицно.' },
+      { title: 'Ergonomic Fit', desc: 'Өдөржин зүүсэн ч чихэнд тухтай бөгөөд унахгүй найдвартай тогтоно.' },
+      { title: 'Built-in Mic', desc: 'Утас дээрх удирдлагын тусламжтайгаар дуудлагыг илүү тод, цэвэр хийнэ.' },
+      { title: 'No Charging', desc: 'Утастай холболтын ачаар дуу хөгжмөө хэзээ ч, хязгааргүй сонсоорой.' }
     ],
     colors: ['Chrome Silver', 'Matte Black', 'Rose Gold'],
     stockCount: 9
   };
 
   const reviews = [
-    { name: 'Alex M.', stars: 5, text: 'Sound quality is incredible for the price. The chrome finish looks premium!', date: '2 weeks ago' },
-    { name: 'Sarah K.', stars: 5, text: 'Bought these for gaming and the zero latency is a game changer. Highly recommend.', date: '1 month ago' },
-    { name: 'James R.', stars: 5, text: 'Best wired buds I\'ve owned. The build quality is exceptional.', date: '3 weeks ago' }
+    { name: 'user23', stars: 5, text: 'say chihevchee avlaa goy zurga shigee irsn nice', date: '2 days ago' },
+    { name: 'user12', stars: 5, text: 'aimr shaaajinoo bronii james', date: '1 day ago' },
+    { name: 'user34', stars: 5, text: 'haigaad olku bsin yiooo gal2', date: '3 days ago' }
   ];
 
   return (
@@ -155,7 +155,7 @@ export default function ChromaBudsPage() {
             {/* Badge */}
             <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[11px] font-bold px-3 py-1.5 rounded-full w-fit uppercase tracking-wider">
               <Sparkles size={13} />
-              Best Seller
+              Хамгийн их борлуулалттай
             </div>
 
             {/* Title & Rating */}
@@ -272,21 +272,21 @@ export default function ChromaBudsPage() {
               <div className="flex items-center gap-2 bg-zinc-50 rounded-xl px-3 py-3">
                 <Truck size={18} className="text-zinc-600 shrink-0" />
                 <div className="text-[11px] leading-tight">
-                  <p className="font-bold text-zinc-800">Free Shipping</p>
-                  <p className="text-zinc-400">3-5 business days</p>
+                  <p className="font-bold text-zinc-800">Хотын А болон Б бүсэд хүргэлттэй</p>
+                  <p className="text-zinc-400">24-48 цагийн дотор хүргэгдэнэ</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 bg-zinc-50 rounded-xl px-3 py-3">
                 <RotateCcw size={18} className="text-zinc-600 shrink-0" />
                 <div className="text-[11px] leading-tight">
-                  <p className="font-bold text-zinc-800">30-Day Returns</p>
+                  <p className="font-bold text-zinc-800">Барааг буцаах боломжгүйг анхаарна уу</p>
                   <p className="text-zinc-400">No questions asked</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 bg-zinc-50 rounded-xl px-3 py-3">
                 <Shield size={18} className="text-zinc-600 shrink-0" />
                 <div className="text-[11px] leading-tight">
-                  <p className="font-bold text-zinc-800">1 Year Warranty</p>
+                  <p className="font-bold text-zinc-800">Худалдан авалт бүрд 3 сарын баталгаа олгоно</p>
                   <p className="text-zinc-400">Full coverage</p>
                 </div>
               </div>
@@ -309,7 +309,7 @@ export default function ChromaBudsPage() {
         {/* REVIEWS SECTION */}
         <section className="mt-16 md:mt-24">
           <div className="flex items-baseline justify-between mb-8">
-            <h2 className="text-2xl font-bold tracking-tight">What Our Customers Say</h2>
+            <h2 className="text-2xl font-bold tracking-tight">Авсан хүмүүсийн сэтгэгдэл</h2>
             <a href="#" className="text-sm font-semibold text-zinc-500 hover:text-black transition-colors">View all →</a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
@@ -336,22 +336,22 @@ export default function ChromaBudsPage() {
             <div className="flex items-start gap-4">
               <Package size={24} className="text-zinc-600 shrink-0" />
               <div>
-                <h3 className="font-bold text-sm text-black">Premium Packaging</h3>
-                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">Each pair comes in a premium gift-ready box with carrying case and silicone ear tips.</p>
+                <h3 className="font-bold text-sm text-black">ДЭЭД ЗЭРГИЙН ЧАНАР</h3>
+                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">Чихэвч бүр бэлгэнд өгөхөд яг бэлэн чамин хайрцаг, авч явахад зориулсан гэр болон силикон жийргэвчүүдтэй хамт очно.</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <Truck size={24} className="text-zinc-600 shrink-0" />
               <div>
-                <h3 className="font-bold text-sm text-black">Fast & Free Delivery</h3>
-                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">Free standard shipping on all orders. Express delivery available for $4.99.</p>
+                <h3 className="font-bold text-sm text-black">ШУУРХАЙ ХҮРГЭЛТ</h3>
+                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">Хүргэлт: Хотын А бүсэд 6,000₮, Б бүсэд 7,000₮-өөр хүргээд өгнө</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <RotateCcw size={24} className="text-zinc-600 shrink-0" />
               <div>
-                <h3 className="font-bold text-sm text-black">Hassle-Free Returns</h3>
-                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">Not satisfied? Return within 30 days for a full refund, no questions asked.</p>
+                <h3 className="font-bold text-sm text-black">СЭТГЭЛ ХАНАМЖИЙН БАТАЛГАА</h3>
+                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">Танд ямар нэгэн санал гомдол, асуудал байвал бидэнд шууд чатаар хэлээрэй.</p>
               </div>
             </div>
           </div>

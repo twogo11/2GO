@@ -13,26 +13,26 @@ import {
 
 const footerLinks = {
   shop: [
-    { name: "Chroma Wird Buds", href: "/chromabuds" },
-    { name: "Wireless Speakers", href: "#" },
-    { name: "Accessories", href: "#" },
-    { name: "New Arrivals", href: "#" },
-    { name: "Best Sellers", href: "#" },
+    { name: "Chroma утастай чихэвч", href: "/chromabuds" },
+    { name: "Утасгүй чанга яригч", href: "#" },
+    { name: "Дагалдах хэрэгсэл", href: "#" },
+    { name: "Шинээр ирсэн", href: "#" },
+    { name: "Шилдэг борлуулалттай", href: "#" },
   ],
   support: [
-    { name: "Help Center", href: "#" },
-    { name: "Shipping & Delivery", href: "#" },
-    { name: "Returns & Warranty", href: "#" },
-    { name: "Order Tracking", href: "#" },
-    { name: "Contact Us", href: "#" },
-    { name: "FAQs", href: "#" },
+    { name: "Тусламжийн төв", href: "#" },
+    { name: "Хүргэлт & Тээвэрлэлт", href: "#" },
+    { name: "Буцаалт & Баталгаат хугацаа", href: "#" },
+    { name: "Захиалга хянах", href: "#" },
+    { name: "Холбоо барих", href: "#" },
+    { name: "Түгээмэл асуултууд", href: "#" },
   ],
   company: [
-    { name: "About Us", href: "#" },
-    { name: "Careers", href: "#" },
-    { name: "Press", href: "#" },
-    { name: "Sustainability", href: "#" },
-    { name: "Affiliate Program", href: "#" },
+    { name: "Бидний тухай", href: "#" },
+    { name: "Ажлын байр", href: "#" },
+    { name: "Хэвлэл мэдээлэл", href: "#" },
+    { name: "Тогтвортой хөгжил", href: "#" },
+    { name: "Аффилиэйт хөтөлбөр", href: "#" },
   ],
 };
 
@@ -74,10 +74,10 @@ const socialLinks = [
 ];
 
 const companyInfo = [
-  { icon: Headphones, text: "24/7 Support" },
-  { icon: Truck, text: "Free Shipping Over $50" },
-  { icon: BadgeCheck, text: "2-Year Warranty" },
-  { icon: Heart, text: "10,000+ Happy Customers" },
+  { icon: Headphones, text: "24/7 Тусламж" },
+  { icon: Truck, text: "₮50-оос дээш үнэгүй хүргэлт" },
+  { icon: BadgeCheck, text: "2 жилийн баталгаа" },
+  { icon: Heart, text: "10,000+ Сэтгэл хангалуун хэрэглэгч" },
 ];
 
 export function Footer() {
@@ -128,10 +128,10 @@ export function Footer() {
               />
             </div>
             <p className="text-sm text-gray-500 leading-relaxed mb-6 max-w-md">
-              Premium audio gear for the modern explorer. At 2GO, we engineer
-              products that withstand the elements while delivering
-              uncompromising sound quality. Built for adventure, designed for
-              life.
+              Орчин үеийн аялагчдад зориулсан дээд зэрэглэлийн аудио тоног төхөөрөмж.
+              2GO-д бид байгалийн ямар ч нөхцөлд тэсвэртэй, дуугаралтын төгс чанарыг
+              мэдрүүлэх бүтээгдэхүүнүүдийг зохион бүтээдэг. Аялал адал явдалд зориулагдсан,
+              амьдралын хэв маягт тохирсон.
             </p>
 
             {/* Social Links */}
@@ -154,10 +154,10 @@ export function Footer() {
             {/* Newsletter */}
             <div>
               <h4 className="text-sm font-bold text-gray-200 uppercase tracking-widest mb-3">
-                Join the Newsletter
+                Шинэ мэдээлэл хүлээн авах
               </h4>
               <p className="text-xs text-gray-500 mb-3">
-                Subscribe for exclusive deals, new drops & early access.
+                Онцгой хямдрал, шинэ бүтээгдэхүүн болон урьдчилсан захиалгын мэдээллийг цаг алдалгүй аваарай.
               </p>
               <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
                 <div className="relative flex-1">
@@ -169,7 +169,7 @@ export function Footer() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
+                    placeholder="Имэйл хаягаа оруулна уу"
                     required
                     className="w-full bg-neutral-800/60 border border-neutral-700 text-gray-300 text-sm rounded-lg pl-10 pr-3 py-2.5 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-600 transition-all placeholder:text-gray-600"
                   />
@@ -178,7 +178,7 @@ export function Footer() {
                   type="submit"
                   className="px-4 py-2.5 bg-white text-black text-sm font-semibold rounded-lg hover:bg-gray-200 transition-all duration-300 hover:scale-105 active:scale-95 whitespace-nowrap"
                 >
-                  Subscribe
+                  Бүртгүүлэх
                 </button>
               </form>
             </div>
@@ -187,7 +187,7 @@ export function Footer() {
           {/* Link Columns */}
           <div>
             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-5">
-              Shop
+              Дэлгүүр
             </h4>
             <ul className="space-y-3">
               {footerLinks.shop.map((link, idx) => (
@@ -209,7 +209,7 @@ export function Footer() {
 
           <div>
             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-5">
-              Support
+              Тусламж
             </h4>
             <ul className="space-y-3">
               {footerLinks.support.map((link, idx) => (
@@ -231,7 +231,7 @@ export function Footer() {
 
           <div>
             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-5">
-              Company
+              Компани
             </h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link, idx) => (
@@ -254,7 +254,7 @@ export function Footer() {
             <div className="mt-8 space-y-3">
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <MapPin size={14} className="shrink-0" />
-                <span>San Francisco, CA</span>
+                <span>Сан Франциско, Калифорни</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <Phone size={14} className="shrink-0" />
@@ -269,33 +269,13 @@ export function Footer() {
       <div className="border-t border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 md:px-12 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-xs text-gray-600 flex-wrap justify-center">
-            <span>&copy; {new Date().getFullYear()} 2GO. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} 2GO. Бүх эрх хуулиар хамгаалагдсан.</span>
             <span className="hidden md:inline">|</span>
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Нууцлалын бодлого</a>
             <span className="hidden md:inline">|</span>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">Үйлчилгээний нөхцөл</a>
           </div>
 
-          {/* Payment Methods */}
-          <div className="flex items-center gap-3 text-gray-600">
-            <span className="text-[10px] font-semibold uppercase tracking-wider">
-              We Accept
-            </span>
-            <div className="flex items-center gap-2">
-              <div className="px-2.5 py-1 bg-neutral-800 rounded text-[10px] font-bold text-gray-500 border border-neutral-700">
-                VISA
-              </div>
-              <div className="px-2.5 py-1 bg-neutral-800 rounded text-[10px] font-bold text-gray-500 border border-neutral-700">
-                MC
-              </div>
-              <div className="px-2.5 py-1 bg-neutral-800 rounded text-[10px] font-bold text-gray-500 border border-neutral-700">
-                AMEX
-              </div>
-              <div className="px-2.5 py-1 bg-neutral-800 rounded text-[10px] font-bold text-gray-500 border border-neutral-700">
-                PP
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </footer>

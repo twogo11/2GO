@@ -87,7 +87,7 @@ export default function CartPage() {
                           </p>
                         </div>
                         <p className="text-sm md:text-base font-bold text-zinc-900 shrink-0">
-                          ${(item.price * item.quantity).toFixed(2)}
+                          ₮{(item.price * item.quantity).toFixed(2)}
                         </p>
                       </div>
                     </div>
@@ -114,7 +114,7 @@ export default function CartPage() {
 
                       <div className="flex items-center gap-3">
                         <p className="text-xs text-zinc-400 hidden md:block">
-                          ${item.price.toFixed(2)} each
+                          ₮{item.price.toFixed(2)} each
                         </p>
                         <button
                           onClick={() => removeItem(item.id)}
@@ -180,7 +180,7 @@ export default function CartPage() {
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
                     <span className="text-zinc-500">Subtotal</span>
-                    <span className="font-semibold text-zinc-900">${subtotal.toFixed(2)}</span>
+                    <span className="font-semibold text-zinc-900">₮{subtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-zinc-500">Shipping</span>
@@ -188,14 +188,14 @@ export default function CartPage() {
                       {shipping === 0 ? (
                         <span className="text-emerald-600">Free</span>
                       ) : (
-                        `$${shipping.toFixed(2)}`
+                        `₮${shipping.toFixed(2)}`
                       )}
                     </span>
                   </div>
                   {promoApplied && (
                     <div className="flex justify-between text-emerald-600">
                       <span>Discount (10%)</span>
-                      <span className="font-semibold">-${(subtotal * 0.1).toFixed(2)}</span>
+                      <span className="font-semibold">-₮{(subtotal * 0.1).toFixed(2)}</span>
                     </div>
                   )}
                 </div>
@@ -205,7 +205,7 @@ export default function CartPage() {
                 <div className="flex justify-between text-base">
                   <span className="font-bold text-zinc-900">Total</span>
                   <span className="font-extrabold text-zinc-900">
-                    ${(promoApplied ? subtotal * 0.9 : subtotal + shipping).toFixed(2)}
+                    ₮{(promoApplied ? subtotal * 0.9 : subtotal + shipping).toFixed(2)}
                   </span>
                 </div>
 
@@ -224,7 +224,7 @@ export default function CartPage() {
                   </div>
                   <div className="flex items-center gap-2 text-xs text-zinc-400">
                     <Truck size={14} className="shrink-0" />
-                    <span>Free shipping on orders over $100</span>
+                    <span>Free shipping on orders over ₮100</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-zinc-400">
                     <RotateCcw size={14} className="shrink-0" />
