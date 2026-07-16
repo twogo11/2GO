@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "2GO — Premium Audio",
-  description: "Premium audio products with exceptional sound quality.",
+  title: "2GO — Дээд зэргийн аудио",
+  description: "Чанарын аудио бүтээгдэхүүнүүд. Шилдэг дуугаралт, загварлаг дизайн.",
 };
 
 export default function RootLayout({
@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="mn"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

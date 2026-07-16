@@ -53,11 +53,12 @@ interface Order {
   shipping: number;
   discount: number;
   total: number;
-  status: "pending" | "processing" | "shipped" | "delivered";
+  status: "awaiting_payment" | "pending" | "processing" | "shipped" | "delivered";
   notes: string;
 }
 
 const statusIcons: Record<string, React.ReactNode> = {
+  awaiting_payment: <Clock size={16} className="text-purple-500" />,
   pending: <Clock size={16} className="text-amber-500" />,
   processing: <Loader2 size={16} className="text-blue-500" />,
   shipped: <Truck size={16} className="text-indigo-500" />,
@@ -65,6 +66,14 @@ const statusIcons: Record<string, React.ReactNode> = {
 };
 
 const statusConfig = {
+  awaiting_payment: {
+    label: "Awaiting Payment",
+    bg: "bg-purple-50",
+    text: "text-purple-700",
+    border: "border-purple-200",
+    dot: "bg-purple-500",
+    badge: "bg-purple-100 text-purple-700",
+  },
   pending: {
     label: "Pending",
     bg: "bg-amber-50",
@@ -99,7 +108,7 @@ const statusConfig = {
   },
 };
 
-const statusFlow = ["pending", "processing", "shipped", "delivered"] as const;
+const statusFlow = ["awaiting_payment", "pending", "processing", "shipped", "delivered"] as const;
 
 function LoginPage({ onLogin }: { onLogin: (pw: string) => Promise<void> }) {
   const [password, setPassword] = useState("");
@@ -133,7 +142,9 @@ function LoginPage({ onLogin }: { onLogin: (pw: string) => Promise<void> }) {
             <Package size={28} className="text-white" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">2GO Admin</h1>
-          <p className="text-sm text-zinc-500 mt-1.5">Secure order management portal</p>
+          <p className="text-sm text-zinc-500 mt-1.5">
+            Secure order management portal
+          </p>
         </div>
 
         <form
@@ -208,7 +219,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [notification, setNotification] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [notification, setNotification] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   const fetchOrders = async (showRefreshIndicator = false) => {
     if (showRefreshIndicator) setRefreshing(true);
@@ -237,17 +251,29 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
       });
       const data = await res.json();
       if (!res.ok) {
-        setNotification({ type: "error", message: data.error || "Failed to update order" });
+        setNotification({
+          type: "error",
+          message: data.error || "Failed to update order",
+        });
         return;
       }
-      setNotification({ type: "success", message: `Order status updated to ${status}` });
+      setNotification({
+        type: "success",
+        message: `Order status updated to ${status}`,
+      });
       await fetchOrders(true);
       if (selectedOrder?.id === id) {
-        setSelectedOrder({ ...selectedOrder, status: status as Order["status"] });
+        setSelectedOrder({
+          ...selectedOrder,
+          status: status as Order["status"],
+        });
       }
     } catch (err) {
       console.error("Failed to update order", err);
-      setNotification({ type: "error", message: "Network error. Could not update order." });
+      setNotification({
+        type: "error",
+        message: "Network error. Could not update order.",
+      });
     }
   };
 
@@ -256,9 +282,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
       ? o.customer_name.toLowerCase().includes(search.toLowerCase()) ||
         o.customer_email.toLowerCase().includes(search.toLowerCase()) ||
         o.id.toLowerCase().includes(search.toLowerCase())
-      : true
+      : true,
   );
 
+  const awaitingPaymentOrders = orders.filter((o) => o.status === "awaiting_payment");
   const pendingOrders = orders.filter((o) => o.status === "pending");
   const processingOrders = orders.filter((o) => o.status === "processing");
   const shippedOrders = orders.filter((o) => o.status === "shipped");
@@ -272,6 +299,15 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
       color: "text-zinc-900",
       bg: "bg-zinc-100",
       iconBg: "bg-zinc-900",
+      change: null as number | null,
+    },
+    {
+      label: "Awaiting Payment",
+      value: awaitingPaymentOrders.length,
+      icon: Clock,
+      color: "text-purple-600",
+      bg: "bg-purple-50",
+      iconBg: "bg-purple-500",
       change: null as number | null,
     },
     {
@@ -326,7 +362,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               </div>
               <div className="hidden sm:block">
                 <h1 className="text-sm font-bold tracking-tight">2GO Admin</h1>
-                <p className="text-[11px] text-zinc-400 font-medium">Order Management</p>
+                <p className="text-[11px] text-zinc-400 font-medium">
+                  Order Management
+                </p>
               </div>
             </div>
 
@@ -337,7 +375,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 className="flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-700 transition-colors px-3 py-2 rounded-lg hover:bg-zinc-100 disabled:opacity-50"
                 title="Refresh orders"
               >
-                <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
+                <RefreshCw
+                  size={15}
+                  className={refreshing ? "animate-spin" : ""}
+                />
                 <span className="hidden sm:inline font-medium">Refresh</span>
               </button>
 
@@ -368,7 +409,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             {notification.type === "error" ? (
               <AlertCircle size={18} className="shrink-0 mt-0.5 text-red-500" />
             ) : (
-              <CheckCircle size={18} className="shrink-0 mt-0.5 text-emerald-500" />
+              <CheckCircle
+                size={18}
+                className="shrink-0 mt-0.5 text-emerald-500"
+              />
             )}
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold">
@@ -421,14 +465,16 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4">
           {stats.map((stat) => (
             <div
               key={stat.label}
               className="group bg-white border border-zinc-200 rounded-xl p-4 sm:p-5 hover:border-zinc-300 hover:shadow-md transition-all duration-200"
             >
               <div className="flex items-start justify-between mb-3">
-                <div className={`w-9 h-9 rounded-xl ${stat.bg} flex items-center justify-center group-hover:scale-105 transition-transform`}>
+                <div
+                  className={`w-9 h-9 rounded-xl ${stat.bg} flex items-center justify-center group-hover:scale-105 transition-transform`}
+                >
                   <stat.icon size={18} className={stat.color} />
                 </div>
               </div>
@@ -436,7 +482,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 {stat.label}
               </p>
               <p className="text-2xl sm:text-3xl font-bold tracking-tight">
-                {stat.label === "Revenue" ? `₮${revenue.toFixed(0)}` : stat.value}
+                {stat.label === "Revenue"
+                  ? `₮${revenue.toLocaleString()}`
+                  : stat.value}
               </p>
             </div>
           ))}
@@ -458,7 +506,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             </div>
             <div className="text-right">
               <p className="text-lg font-bold text-emerald-600">
-                ₮{revenue.toFixed(2)}
+                ₮{revenue.toLocaleString()}
               </p>
               <p className="text-[11px] text-zinc-400">total revenue</p>
             </div>
@@ -506,13 +554,16 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                   <span className="w-2 h-2 rounded-full bg-amber-400" /> Pending
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-blue-400" /> Processing
+                  <span className="w-2 h-2 rounded-full bg-blue-400" />{" "}
+                  Processing
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-indigo-400" /> Shipped
+                  <span className="w-2 h-2 rounded-full bg-indigo-400" />{" "}
+                  Shipped
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" /> Delivered
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />{" "}
+                  Delivered
                 </span>
               </div>
             </div>
@@ -522,7 +573,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         {/* Search & Filter */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+            <Search
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
+            />
             <input
               type="text"
               value={search}
@@ -538,12 +592,16 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               className="appearance-none w-full sm:w-44 px-4 py-2.5 pr-10 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-all bg-white cursor-pointer"
             >
               <option value="all">All Orders</option>
+              <option value="awaiting_payment">Awaiting Payment</option>
               <option value="pending">Pending</option>
               <option value="processing">Processing</option>
               <option value="shipped">Shipped</option>
               <option value="delivered">Delivered</option>
             </select>
-            <ChevronDown size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none" />
+            <ChevronDown
+              size={16}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+            />
           </div>
         </div>
 
@@ -556,14 +614,18 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 <div className="w-3 h-3 bg-zinc-900 rounded-full" />
               </div>
             </div>
-            <p className="text-sm text-zinc-400 font-medium">Loading orders...</p>
+            <p className="text-sm text-zinc-400 font-medium">
+              Loading orders...
+            </p>
           </div>
         ) : filteredOrders.length === 0 ? (
           <div className="text-center py-24">
             <div className="w-20 h-20 bg-zinc-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
               <Package size={40} className="text-zinc-300" />
             </div>
-            <p className="text-base font-semibold text-zinc-500 mb-1">No orders found</p>
+            <p className="text-base font-semibold text-zinc-500 mb-1">
+              No orders found
+            </p>
             <p className="text-sm text-zinc-400">
               {search
                 ? "Try a different search term"
@@ -574,7 +636,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           <div className="space-y-3 pb-8">
             <div className="flex items-center justify-between">
               <p className="text-sm text-zinc-500 font-medium">
-                {filteredOrders.length} order{filteredOrders.length !== 1 ? "s" : ""}
+                {filteredOrders.length} order
+                {filteredOrders.length !== 1 ? "s" : ""}
                 {filter !== "all" && ` • ${filter}`}
               </p>
             </div>
@@ -583,7 +646,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               <div
                 key={order.id}
                 onClick={() =>
-                  setSelectedOrder(selectedOrder?.id === order.id ? null : order)
+                  setSelectedOrder(
+                    selectedOrder?.id === order.id ? null : order,
+                  )
                 }
                 className="group bg-white border border-zinc-200 rounded-xl hover:border-zinc-300 hover:shadow-lg transition-all duration-200 cursor-pointer"
                 style={{ animationDelay: `${index * 30}ms` }}
@@ -600,20 +665,30 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                           <p className="text-sm font-bold text-zinc-900 truncate">
                             {order.customer_name}
                           </p>
-                          {order.status === "pending" && (
-                            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-                          )}
+          {(order.status === "awaiting_payment" || order.status === "pending") && (
+            <span className={`w-2 h-2 rounded-full animate-pulse shrink-0 ${order.status === "awaiting_payment" ? "bg-purple-400" : "bg-amber-400"}`} />
+          )}
                         </div>
                         <div className="flex items-center gap-2 text-xs text-zinc-400">
-                          <span className="font-mono">#{order.id.slice(0, 8)}</span>
+                          <span className="font-mono">
+                            #{order.id.slice(0, 8)}
+                          </span>
                           <span className="text-zinc-300">•</span>
-                          <span>{new Date(order.created_at).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })}</span>
+                          <span>
+                            {new Date(order.created_at).toLocaleDateString(
+                              "en-US",
+                              {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                              },
+                            )}
+                          </span>
                           <span className="text-zinc-300">•</span>
-                          <span className="font-medium">{order.items.length} item{order.items.length !== 1 ? "s" : ""}</span>
+                          <span className="font-medium">
+                            {order.items.length} item
+                            {order.items.length !== 1 ? "s" : ""}
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -623,10 +698,11 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                           statusConfig[order.status].badge
                         }`}
                       >
-                        {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                        {order.status.charAt(0).toUpperCase() +
+                          order.status.slice(1)}
                       </span>
                       <span className="text-sm font-bold text-zinc-900 tabular-nums">
-                        ₮{order.total.toFixed(2)}
+                        ₮{order.total.toLocaleString()}
                       </span>
                       <ChevronDown
                         size={16}
@@ -652,11 +728,19 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                               {order.customer_name}
                             </p>
                             <div className="flex items-center gap-2 text-sm text-zinc-500">
-                              <Mail size={14} className="shrink-0 text-zinc-400" />
-                              <span className="truncate">{order.customer_email}</span>
+                              <Mail
+                                size={14}
+                                className="shrink-0 text-zinc-400"
+                              />
+                              <span className="truncate">
+                                {order.customer_email}
+                              </span>
                             </div>
                             <div className="flex items-center gap-2 text-sm text-zinc-500">
-                              <Phone size={14} className="shrink-0 text-zinc-400" />
+                              <Phone
+                                size={14}
+                                className="shrink-0 text-zinc-400"
+                              />
                               <span>{order.customer_phone}</span>
                             </div>
                           </div>
@@ -673,7 +757,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                             <p className="text-sm text-zinc-500">
                               {order.city}, {order.state} {order.zip_code}
                             </p>
-                            <p className="text-sm text-zinc-500">{order.country}</p>
+                            <p className="text-sm text-zinc-500">
+                              {order.country}
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -702,25 +788,30 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                                   {item.name}
                                 </p>
                                 <p className="text-xs text-zinc-400 mt-0.5">
-                                  Qty: {item.quantity} × ₮{item.price.toFixed(2)}
+                                  Qty: {item.quantity} × ₮
+                                  {item.price.toLocaleString()}
                                   {item.color && (
                                     <>
                                       {" "}
-                                      <span className="text-zinc-300">•</span>{" "}
+                                      <span className="text-zinc-300">
+                                        •
+                                      </span>{" "}
                                       {item.color}
                                     </>
                                   )}
                                   {item.connector && (
                                     <>
                                       {" "}
-                                      <span className="text-zinc-300">•</span>{" "}
+                                      <span className="text-zinc-300">
+                                        •
+                                      </span>{" "}
                                       {item.connector.toUpperCase()}
                                     </>
                                   )}
                                 </p>
                               </div>
                               <p className="text-sm font-bold text-zinc-900 tabular-nums">
-                                ₮{(item.price * item.quantity).toFixed(2)}
+                                ₮{(item.price * item.quantity).toLocaleString()}
                               </p>
                             </div>
                           ))}
@@ -737,7 +828,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                           <div className="flex justify-between text-sm text-zinc-500">
                             <span>Subtotal</span>
                             <span className="font-medium tabular-nums">
-                              ₮{order.subtotal.toFixed(2)}
+                              ₮{order.subtotal.toLocaleString()}
                             </span>
                           </div>
                           <div className="flex justify-between text-sm text-zinc-500">
@@ -746,7 +837,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                               {order.shipping === 0 ? (
                                 <span className="text-emerald-600">Free</span>
                               ) : (
-                                `₮${order.shipping.toFixed(2)}`
+                                `₮${order.shipping.toLocaleString()}`
                               )}
                             </span>
                           </div>
@@ -754,14 +845,14 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                             <div className="flex justify-between text-sm text-emerald-600">
                               <span>Discount</span>
                               <span className="font-medium">
-                                -₮{order.discount.toFixed(2)}
+                                -₮{order.discount.toLocaleString()}
                               </span>
                             </div>
                           )}
                           <div className="flex justify-between text-sm font-bold text-zinc-900 pt-2 border-t border-zinc-200">
                             <span>Total</span>
                             <span className="tabular-nums">
-                              ₮{order.total.toFixed(2)}
+                              ₮{order.total.toLocaleString()}
                             </span>
                           </div>
                         </div>
@@ -803,8 +894,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                                   isCurrent
                                     ? `${statusConfig[s].bg} ${statusConfig[s].text} ${statusConfig[s].border} ring-2 ring-black/5 shadow-sm`
                                     : isPast
-                                    ? "bg-white text-zinc-400 border-zinc-200 hover:border-zinc-300"
-                                    : "bg-white text-zinc-500 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50"
+                                      ? "bg-white text-zinc-400 border-zinc-200 hover:border-zinc-300"
+                                      : "bg-white text-zinc-500 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50"
                                 }`}
                               >
                                 {statusIcons[s]}

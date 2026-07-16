@@ -104,7 +104,7 @@ export function Product() {
               <h1 className="text-3xl font-normal tracking-tight text-gray-900">Flow Harmony</h1>
               
               <div className="flex items-center gap-4 pt-1">
-                <span className="text-xl font-light text-gray-900">₮999.00</span>
+                <span className="text-xl font-light text-gray-900">₮999</span>
                 <div className="w-px h-3 bg-gray-200"></div>
                 <div className="flex items-center gap-1 text-xs text-gray-500">
                   <Star className="fill-gray-900 text-gray-900 h-3 w-3" />
@@ -153,14 +153,14 @@ export function Product() {
                     productId: "sonicpulse-flow-harmony",
                     name: `SonicPulse Flow Harmony (${colorVariants.find(c => c.key === selectedColor)?.name})`,
                     image: productImages[0],
-                    price: 999.00,
+                    price: 999,
                     quantity: 1,
                     color: colorVariants.find(c => c.key === selectedColor)?.name,
                   })
                 }
                 className="w-full bg-black hover:bg-gray-900 text-white text-[14px] font-medium py-4 rounded-lg transition-colors tracking-wide"
               >
-                Add to Cart — ₮999.00
+                Add to Cart — ₮999
               </button>
               <p className="text-[11px] text-gray-400 text-center mt-3">Complimentary shipping & 2-year warranty included.</p>
             </div>

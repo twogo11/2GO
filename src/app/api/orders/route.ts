@@ -35,11 +35,11 @@ export async function POST(request: Request) {
       customer_name,
       customer_email,
       customer_phone,
-      shipping_address,
-      city,
-      state,
-      zip_code,
-      country,
+      customer_phone2,
+      address_detail,
+      address_khot,
+      address_duureg,
+      address_khoroo,
       items,
       subtotal,
       shipping,
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     } = body;
 
     // Validation
-    if (!customer_name || !customer_email || !shipping_address || !city || !state || !zip_code) {
+    if (!customer_name || !address_detail || !address_khot || !address_duureg || !address_khoroo) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -63,24 +63,36 @@ export async function POST(request: Request) {
       );
     }
 
+    // Map Mongolian address fields to the Supabase table schema
+    const orderData: Record<string, unknown> = {
+      customer_name,
+      customer_email: customer_email || "",
+      customer_phone,
+      // Combine address fields into the existing table columns
+      shipping_address: `${address_khot} дүүрэг, ${address_duureg}, ${address_khoroo}, ${address_detail}`,
+      city: address_khot,
+      state: address_duureg,
+      zip_code: "",
+      country: "Монгол",
+      items,
+      subtotal,
+      shipping,
+      discount: discount || 0,
+      total,
+      notes: notes || "",
+      status: "awaiting_payment",
+    };
+
+    // If customer_phone2 was provided, append to notes
+    if (customer_phone2) {
+      const phoneNote = `Нэмэлт утас: ${customer_phone2}`;
+      orderData.notes = orderData.notes
+        ? `${orderData.notes}\n${phoneNote}`
+        : phoneNote;
+    }
+
     const { data, error } = await (supabase.from("orders") as any)
-      .insert({
-        customer_name,
-        customer_email,
-        customer_phone,
-        shipping_address,
-        city,
-        state,
-        zip_code,
-        country: country || "US",
-        items,
-        subtotal,
-        shipping,
-        discount: discount || 0,
-        total,
-        notes: notes || "",
-        status: "pending",
-      })
+      .insert(orderData)
       .select()
       .single();
 
@@ -111,12 +123,18 @@ export async function GET(request: Request) {
 
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
+    const id = searchParams.get("id");
 
     let query = (supabase.from("orders") as any)
       .select("*")
       .order("created_at", { ascending: false });
 
-    if (status && status !== "all") {
+    if (id) {
+      query = (supabase.from("orders") as any)
+        .select("*")
+        .eq("id", id)
+        .order("created_at", { ascending: false });
+    } else if (status && status !== "all") {
       query = query.eq("status", status);
     }
 
@@ -157,7 +175,7 @@ export async function PATCH(request: Request) {
       );
     }
 
-    const validStatuses = ["pending", "processing", "shipped", "delivered"];
+    const validStatuses = ["awaiting_payment", "pending", "processing", "shipped", "delivered"];
     if (!validStatuses.includes(status)) {
       return NextResponse.json(
         { error: "Invalid status" },

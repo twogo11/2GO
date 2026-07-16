@@ -25,17 +25,17 @@ export default function ProductsPage() {
         {/* Breadcrumb */}
         <div className="pt-4 pb-2">
           <nav className="flex items-center gap-2 text-xs font-medium text-zinc-400 tracking-wide">
-            <a href="/" className="hover:text-black transition-colors">Home</a>
+            <a href="/" className="hover:text-black transition-colors">Нүүр</a>
             <span>/</span>
-            <span className="text-zinc-700">Products</span>
+            <span className="text-zinc-700">Бүтээгдэхүүн</span>
           </nav>
         </div>
 
         {/* Hero Section */}
         <div className="py-8 md:py-12">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">All Products</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Бүх бүтээгдэхүүн</h1>
           <p className="text-zinc-500 mt-3 text-base max-w-xl">
-            Discover premium audio gear — from studio-grade headphones to everyday earbuds.
+            Студийн чанарын чихэвчнээс эхлээд өдөр тутмын утасгүй чихэвч хүртэл — хамгийн шилдэг аудио тоног төхөөрөмжүүдтэй танилцаарай.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export default function ProductsPage() {
                   : "bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50"
               }`}
             >
-              {cat === "all" ? "All" : cat.charAt(0).toUpperCase() + cat.slice(1)}
+              {cat === "all" ? "Бүгд" : cat === "headphones" ? "Толгойн чихэвч" : cat === "earbuds" ? "Утасгүй чихэвч" : cat === "earphones" ? "Утастай чихэвч" : "Чанга яригч"}
             </button>
           ))}
         </div>
@@ -65,7 +65,7 @@ export default function ProductsPage() {
           </div>
         ) : (
           <div className="text-center py-20">
-            <p className="text-zinc-400 text-lg font-medium">No products found in this category.</p>
+            <p className="text-zinc-400 text-lg font-medium">Энэ ангилалд бүтээгдэхүүн олдсонгүй.</p>
           </div>
         )}
       </main>

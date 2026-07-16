@@ -37,13 +37,13 @@ export default function ProductDetailPage() {
       <div className="min-h-screen bg-white text-black font-sans antialiased">
         <Header />
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
-          <h1 className="text-3xl font-bold">Product Not Found</h1>
-          <p className="text-zinc-500 mt-3">The product you're looking for doesn't exist.</p>
+          <h1 className="text-3xl font-bold">Бүтээгдэхүүн олдсонгүй</h1>
+          <p className="text-zinc-500 mt-3">Таны хайж буй бүтээгдэхүүн байхгүй байна.</p>
           <Link
             href="/products"
             className="inline-block mt-6 bg-black text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-zinc-800 transition-colors"
           >
-            Browse Products
+            Бүтээгдэхүүн үзэх
           </Link>
         </main>
         <Footer />
@@ -81,7 +81,7 @@ export default function ProductDetailPage() {
       >
         <Check size={18} className="text-green-400 shrink-0" />
         <span className="text-sm font-medium">
-          Added to cart • {quantity} × {product.name}
+          Сагсанд нэмэгдлээ • {quantity} × {product.name}
         </span>
       </div>
 
@@ -89,9 +89,9 @@ export default function ProductDetailPage() {
         {/* Breadcrumb */}
         <div className="pt-4 pb-2">
           <nav className="flex items-center gap-2 text-xs font-medium text-zinc-400 tracking-wide">
-            <a href="/" className="hover:text-black transition-colors">Home</a>
+            <a href="/" className="hover:text-black transition-colors">Нүүр</a>
             <span>/</span>
-            <a href="/products" className="hover:text-black transition-colors">Products</a>
+            <a href="/products" className="hover:text-black transition-colors">Бүтээгдэхүүн</a>
             <span>/</span>
             <span className="text-zinc-700">{product.name}</span>
           </nav>
@@ -160,7 +160,7 @@ export default function ProductDetailPage() {
             {hasSale && (
               <div className="inline-flex items-center gap-1.5 bg-red-50 text-red-600 text-[11px] font-bold px-3 py-1.5 rounded-full w-fit uppercase tracking-wider">
                 <Sparkles size={13} />
-                {product.discount}% OFF — Sale
+                {product.discount}%-ийн хямдрал
               </div>
             )}
 
@@ -190,9 +190,9 @@ export default function ProductDetailPage() {
                   ))}
                 </div>
                 <span className="text-sm font-bold text-black">{product.rating}</span>
-                <span className="text-sm text-zinc-400">
-                  ({product.reviewCount.toLocaleString()} reviews)
-                </span>
+                  <span className="text-sm text-zinc-400">
+                    ({product.reviewCount.toLocaleString()} сэтгэгдэл)
+                  </span>
               </div>
             </div>
 
@@ -202,12 +202,12 @@ export default function ProductDetailPage() {
             {/* Price */}
             <div className="flex items-end gap-3">
               <span className="text-3xl md:text-4xl font-extrabold tracking-tight">
-                 ₮{displayPrice.toFixed(2)}
+                 ₮{displayPrice.toLocaleString()}
               </span>
               {hasSale && (
                 <>
                   <span className="text-lg text-zinc-400 line-through mb-0.5">
-                   ₮{product.originalPrice!.toFixed(2)}
+                   ₮{product.originalPrice!.toLocaleString()}
                   </span>
                   <span className="bg-red-50 text-red-600 text-[11px] font-bold px-2.5 py-1 rounded-full mb-0.5">
                     -{product.discount}%
@@ -235,7 +235,7 @@ export default function ProductDetailPage() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-3">
                 <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400 shrink-0">
-                  Quantity
+                  Тоо хэмжээ
                 </p>
                 <div className="flex items-center border border-zinc-200 rounded-xl overflow-hidden">
                   <button
@@ -254,7 +254,7 @@ export default function ProductDetailPage() {
                 </div>
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-orange-600 bg-orange-50 px-3 py-1.5 rounded-full">
                   <Clock size={13} />
-                  Only {product.stockCount} left
+                  Зөвхөн {product.stockCount} үлдсэн
                 </div>
               </div>
             </div>
@@ -265,10 +265,10 @@ export default function ProductDetailPage() {
                 onClick={handleAddToCart}
                 className="flex-1 bg-black text-white py-3.5 font-bold text-sm tracking-wider rounded-xl hover:bg-zinc-800 transition-all duration-300 active:scale-[0.98] shadow-md hover:shadow-xl"
               >
-                Add to Cart — ₮{displayPrice.toFixed(2)}
+                Сагсанд хийх — ₮{displayPrice.toLocaleString()}
               </button>
               <button className="flex-1 bg-white text-black border-2 border-black py-3.5 font-bold text-sm tracking-wider rounded-xl hover:bg-zinc-50 transition-all duration-300 active:scale-[0.98]">
-                Buy Now
+                Худалдан авах
               </button>
             </div>
 
@@ -277,22 +277,22 @@ export default function ProductDetailPage() {
               <div className="flex items-center gap-2 bg-zinc-50 rounded-xl px-3 py-3">
                 <Truck size={18} className="text-zinc-600 shrink-0" />
                 <div className="text-[11px] leading-tight">
-                  <p className="font-bold text-zinc-800">Free Shipping</p>
-                  <p className="text-zinc-400">3-5 business days</p>
+                  <p className="font-bold text-zinc-800">Үнэгүй хүргэлт</p>
+                  <p className="text-zinc-400">3-5 ажлын өдөр</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 bg-zinc-50 rounded-xl px-3 py-3">
                 <RotateCcw size={18} className="text-zinc-600 shrink-0" />
                 <div className="text-[11px] leading-tight">
-                  <p className="font-bold text-zinc-800">30-Day Returns</p>
-                  <p className="text-zinc-400">No questions asked</p>
+                  <p className="font-bold text-zinc-800">30 хоногийн буцаалт</p>
+                  <p className="text-zinc-400">Ямар ч асуултгүй</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 bg-zinc-50 rounded-xl px-3 py-3">
                 <Shield size={18} className="text-zinc-600 shrink-0" />
                 <div className="text-[11px] leading-tight">
-                  <p className="font-bold text-zinc-800">1 Year Warranty</p>
-                  <p className="text-zinc-400">Full coverage</p>
+                  <p className="font-bold text-zinc-800">1 жилийн баталгаа</p>
+                  <p className="text-zinc-400">Бүрэн хамруулалт</p>
                 </div>
               </div>
             </div>
@@ -320,27 +320,27 @@ export default function ProductDetailPage() {
             <div className="flex items-start gap-4">
               <Package size={24} className="text-zinc-600 shrink-0" />
               <div>
-                <h3 className="font-bold text-sm text-black">Premium Packaging</h3>
+                <h3 className="font-bold text-sm text-black">Дээд зэргийн савлагаа</h3>
                 <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                  Every product comes in premium packaging, ready for gifting.
+                  Бүтээгдэхүүн бүр дээд зэргийн савлагаатай, бэлэглэхэд бэлэн.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <Truck size={24} className="text-zinc-600 shrink-0" />
               <div>
-                <h3 className="font-bold text-sm text-black">Fast & Free Delivery</h3>
+                <h3 className="font-bold text-sm text-black">Шуурхай, үнэгүй хүргэлт</h3>
                 <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                  Free standard shipping on all orders. Express available.
+                  Бүх захиалгад үнэгүй хүргэлт. Түргэвчилсэн хүргэлт боломжтой.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <RotateCcw size={24} className="text-zinc-600 shrink-0" />
               <div>
-                <h3 className="font-bold text-sm text-black">Hassle-Free Returns</h3>
+                <h3 className="font-bold text-sm text-black">Хялбар буцаалт</h3>
                 <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                  Not satisfied? Return within 30 days for a full refund.
+                  Сэтгэл хангалуун бус уу? 30 хоногийн дотор буцаан өгч, мөнгөө бүрэн аваарай.
                 </p>
               </div>
             </div>

@@ -49,7 +49,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        {/* Quick Add Button */}
+        {/* Шуурхай нэмэх товч */}
         <button
           onClick={handleQuickAdd}
           className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-black p-2.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white hover:scale-105"
@@ -96,15 +96,15 @@ export function ProductCard({ product }: ProductCardProps) {
           {hasSale ? (
             <>
               <span className="text-base font-bold text-zinc-900">
-                ₮{product.salePrice!.toFixed(2)}
+                ₮{product.salePrice!.toLocaleString()}
               </span>
               <span className="text-sm text-zinc-400 line-through">
-                ₮{product.originalPrice!.toFixed(2)}
+                ₮{product.originalPrice!.toLocaleString()}
               </span>
             </>
           ) : (
             <span className="text-base font-bold text-zinc-900">
-              ₮{product.price.toFixed(2)}
+              ₮{product.price.toLocaleString()}
             </span>
           )}
         </div>

@@ -32,9 +32,9 @@ export function Header(): React.JSX.Element {
 
   // Цэсний 4 үндсэн холбоос
   const menuItems = [
-    { name: "Home", href: "/" },
+    { name: "Нүүр", href: "/" },
     { name: "Chroma Buds", href: "/chromabuds" },
-    { name: "Products", href: "/products" },
+    { name: "Бүтээгдэхүүн", href: "/products" },
   ];
 
   return (

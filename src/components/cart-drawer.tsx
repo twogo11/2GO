@@ -27,9 +27,9 @@ export function CartDrawer() {
         <div className="flex items-center justify-between px-4 md:px-6 py-4 border-b border-zinc-100 shrink-0">
           <div className="flex items-center gap-3">
             <ShoppingBag size={20} className="text-zinc-700" />
-            <span className="text-base font-bold text-zinc-900">
-              Cart {itemCount > 0 && `(${itemCount})`}
-            </span>
+              <span className="text-base font-bold text-zinc-900">
+                Сагс {itemCount > 0 && `(${itemCount})`}
+              </span>
           </div>
           <button
             onClick={() => toggleCart(false)}
@@ -44,8 +44,8 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center text-zinc-400">
               <ShoppingBag size={48} className="mb-4 text-zinc-200" />
-              <p className="text-sm font-semibold text-zinc-500">Your cart is empty</p>
-              <p className="text-xs mt-1">Add some products to get started.</p>
+              <p className="text-sm font-semibold text-zinc-500">Сагс хоосон байна</p>
+              <p className="text-xs mt-1">Бүтээгдэхүүн нэмж эхэлнэ үү.</p>
             </div>
           ) : (
             items.map((item) => (
@@ -72,7 +72,7 @@ export function CartDrawer() {
                     {item.connector && ` • ${item.connector.toUpperCase()}`}
                   </p>
                   <p className="text-sm font-semibold text-zinc-900 mt-1">
-                    ₮{(item.price * item.quantity).toFixed(2)}
+                    ₮{(item.price * item.quantity).toLocaleString()}
                   </p>
 
                   {/* Quantity controls */}
@@ -115,27 +115,27 @@ export function CartDrawer() {
         {items.length > 0 && (
           <div className="border-t border-zinc-100 px-6 py-5 space-y-4 shrink-0">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-zinc-500 font-medium">Subtotal</span>
+              <span className="text-zinc-500 font-medium">Дүн</span>
               <span className="text-base font-bold text-zinc-900">
-                  ₮{subtotal.toFixed(2)}
+                  ₮{subtotal.toLocaleString()}
               </span>
             </div>
             <p className="text-[11px] text-zinc-400">
-              Shipping and taxes calculated at checkout.
+              Хүргэлт ба татварыг төлбөр төлөх хэсэгт тооцно.
             </p>
             <a
               href="/cart"
               onClick={() => toggleCart(false)}
               className="flex items-center justify-center w-full bg-black text-white py-3.5 font-bold text-sm tracking-wider rounded-xl hover:bg-zinc-800 transition-all duration-300 gap-2"
             >
-              View Cart
+              Сагс үзэх
               <ArrowRight size={16} />
             </a>
             <button
               onClick={clearCart}
               className="w-full text-center text-xs text-zinc-400 hover:text-red-500 transition-colors font-medium"
             >
-              Clear Cart
+              Сагс хоослох
             </button>
           </div>
         )}

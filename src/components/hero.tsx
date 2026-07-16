@@ -15,23 +15,23 @@ export function Hero() {
     {
       id: 1,
       image: "https://res.cloudinary.com/do7jyitxi/image/upload/v1783945941/12a6b7437d49a578e4eeb96193802f77_1783945809525edit_ctfc00.jpg",
-      title: "DUST AND WATERPROOF",
-      description: "Discover our latest collection of premium products. Shop the best deals with exclusive discounts.",
-      buttonText: "Shop Speakers"
+      title: "ТООС, УСНААС ХАМГААЛНА",
+      description: "Манай хамгийн сүүлийн үеийн цуглуулгатай танилцаж, онцгой хямдралтай үнээр худалдан аваарай.",
+      buttonText: "Чанга яригч"
     },
     {
       id: 2,
       image: "https://res.cloudinary.com/do7jyitxi/image/upload/v1783945941/820bae1a69270b1c68bd797961f04768_1783945838315edit_ohueqc.jpg",
-      title: "PREMIUM SOUND QUALITY",
-      description: "Experience crystal clear audio with our advanced engineering and deep bass technology.",
-      buttonText: "Shop Now"
+      title: "ДЭЭД ЗЭРГИЙН ДУУ ЧАНАР",
+      description: "Манай дэвшилтэт технологи, гүн басс бүхий болор тунгалаг дууг мэдрээрэй.",
+      buttonText: "Дэлгүүр"
     },
     {
       id: 3,
       image: "https://res.cloudinary.com/do7jyitxi/image/upload/v1783945941/Screenshot_2026-07-13-20-27-37-154_com.pinterest_1783945890068edit_xlcek9.jpg",
-      title: "BUILT FOR ADVENTURE",
-      description: "Take your music anywhere. Rugged design meets aesthetic elegance.",
-      buttonText: "Explore More"
+      title: "АДАЛ ЯВДАЛД ЗОРИУЛСАН",
+      description: "Хөгжмөө хаана ч авч яваарай. Бат бөх загвар нь гоо зүйтэй хосолсон.",
+      buttonText: "Дэлгэрэнгүй"
     }
   ];
 

@@ -53,9 +53,9 @@ export const products: Product[] = [
       "Studio-grade crystal clear analog sound with rich bass. Premium chrome-plated design that turns heads with zero-latency audio perfect for gaming, videos, and live streaming.",
     brand: "CHROMA",
     category: "earphones",
-    price: 59.99,
-    originalPrice: 59.99,
-    salePrice: 29.99,
+    price: 59999,
+    originalPrice: 59999,
+    salePrice: 25999,
     discount: 50,
     images: [
       "https://res.cloudinary.com/do7jyitxi/image/upload/v1783949281/732f34acffe20638f5581655f1c69188_ih8vql.jpg",

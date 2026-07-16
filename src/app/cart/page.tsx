@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { useCart } from "@/context/cart-context";
-import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft, Shield, Truck, RotateCcw } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -14,7 +14,7 @@ export default function CartPage() {
   const [promoCode, setPromoCode] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
 
-  const shipping = subtotal >= 100 ? 0 : 9.99;
+  const shipping = subtotal >= 30000 ? 0 : 6000;
   const total = subtotal + shipping;
 
   const handleApplyPromo = () => {
@@ -31,28 +31,28 @@ export default function CartPage() {
         {/* Header */}
         <div className="flex items-start sm:items-center justify-between mb-6 md:mb-8 flex-col sm:flex-row gap-2">
           <div>
-            <h1 className="text-xl md:text-3xl font-bold tracking-tight">Shopping Cart</h1>
-            <p className="text-sm text-zinc-500 mt-1">{items.length} {items.length === 1 ? "item" : "items"} in your cart</p>
+            <h1 className="text-xl md:text-3xl font-bold tracking-tight">Сагс</h1>
+            <p className="text-sm text-zinc-500 mt-1">Сагсанд {items.length} {items.length === 1 ? "бүтээгдэхүүн" : "бүтээгдэхүүн"} байна</p>
           </div>
           <Link
             href="/"
             className="flex items-center gap-2 text-sm font-semibold text-zinc-500 hover:text-black transition-colors"
           >
             <ArrowLeft size={16} />
-            Continue Shopping
+            Дэлгүүрээр үргэлжлүүлэх
           </Link>
         </div>
 
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <ShoppingBag size={64} className="text-zinc-200 mb-6" />
-            <h2 className="text-xl font-bold text-zinc-800 mb-2">Your cart is empty</h2>
-            <p className="text-sm text-zinc-500 mb-8">Looks like you haven't added anything yet.</p>
+            <h2 className="text-xl font-bold text-zinc-800 mb-2">Сагс хоосон байна</h2>
+            <p className="text-sm text-zinc-500 mb-8">Та одоогоор ямар нэгэн бүтээгдэхүүн нэмээгүй байна.</p>
             <Link
               href="/"
               className="bg-black text-white px-8 py-3.5 font-bold text-sm tracking-wider rounded-xl hover:bg-zinc-800 transition-all duration-300"
             >
-              Browse Products
+              Бүтээгдэхүүн үзэх
             </Link>
           </div>
         ) : (
@@ -87,7 +87,7 @@ export default function CartPage() {
                           </p>
                         </div>
                         <p className="text-sm md:text-base font-bold text-zinc-900 shrink-0">
-                          ₮{(item.price * item.quantity).toFixed(2)}
+                          ₮{(item.price * item.quantity).toLocaleString()}
                         </p>
                       </div>
                     </div>
@@ -114,7 +114,7 @@ export default function CartPage() {
 
                       <div className="flex items-center gap-3">
                         <p className="text-xs text-zinc-400 hidden md:block">
-                          ₮{item.price.toFixed(2)} each
+                          ₮{item.price.toLocaleString()} ширхэг
                         </p>
                         <button
                           onClick={() => removeItem(item.id)}
@@ -134,7 +134,7 @@ export default function CartPage() {
                   onClick={clearCart}
                   className="text-xs text-zinc-400 hover:text-red-500 transition-colors font-medium"
                 >
-                  Clear Cart
+                  Сагс хоослох
                 </button>
               </div>
             </div>
@@ -142,7 +142,7 @@ export default function CartPage() {
             {/* Order Summary */}
             <div className="lg:col-span-1">
               <div className="border border-zinc-100 rounded-2xl p-6 space-y-5 sticky top-28">
-                <h2 className="text-base font-bold text-zinc-900">Order Summary</h2>
+                <h2 className="text-base font-bold text-zinc-900">Захиалгын дүн</h2>
 
                 {/* Promo Code */}
                 <div className="space-y-2">
@@ -151,7 +151,7 @@ export default function CartPage() {
                       type="text"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      placeholder="Promo code"
+                      placeholder="Урамшууллын код"
                       className="flex-1 px-3 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-all"
                     />
                     <button
@@ -163,13 +163,13 @@ export default function CartPage() {
                           : "bg-black text-white hover:bg-zinc-800"
                       }`}
                     >
-                      {promoApplied ? "Applied" : "Apply"}
+                      {promoApplied ? "Хэрэглэсэн" : "Хэрэглэх"}
                     </button>
                   </div>
                   {promoApplied && (
                     <p className="text-xs text-emerald-600 font-medium flex items-center gap-1">
                       <span className="inline-block w-1.5 h-1.5 bg-emerald-500 rounded-full" />
-                      Promo SAVE10 applied — 10% off
+                      SAVE10 код хэрэглэгдлээ — 10% хямдрал
                     </p>
                   )}
                 </div>
@@ -179,23 +179,23 @@ export default function CartPage() {
                 {/* Pricing */}
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Subtotal</span>
-                    <span className="font-semibold text-zinc-900">₮{subtotal.toFixed(2)}</span>
+                    <span className="text-zinc-500">Дүн</span>
+                    <span className="font-semibold text-zinc-900">₮{subtotal.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-500">Shipping</span>
+                    <span className="text-zinc-500">Хүргэлт</span>
                     <span className="font-semibold text-zinc-900">
                       {shipping === 0 ? (
-                        <span className="text-emerald-600">Free</span>
+                        <span className="text-emerald-600">Үнэгүй</span>
                       ) : (
-                        `₮${shipping.toFixed(2)}`
+                        `₮${shipping.toLocaleString()}`
                       )}
                     </span>
                   </div>
                   {promoApplied && (
                     <div className="flex justify-between text-emerald-600">
-                      <span>Discount (10%)</span>
-                      <span className="font-semibold">-₮{(subtotal * 0.1).toFixed(2)}</span>
+                      <span>Хямдрал (10%)</span>
+                      <span className="font-semibold">-₮{(subtotal * 0.1).toLocaleString()}</span>
                     </div>
                   )}
                 </div>
@@ -203,9 +203,9 @@ export default function CartPage() {
                 <hr className="border-zinc-100" />
 
                 <div className="flex justify-between text-base">
-                  <span className="font-bold text-zinc-900">Total</span>
+                  <span className="font-bold text-zinc-900">Нийт</span>
                   <span className="font-extrabold text-zinc-900">
-                    ₮{(promoApplied ? subtotal * 0.9 : subtotal + shipping).toFixed(2)}
+                    ₮{(promoApplied ? subtotal * 0.9 : subtotal + shipping).toLocaleString()}
                   </span>
                 </div>
 
@@ -213,24 +213,8 @@ export default function CartPage() {
                   onClick={() => router.push("/checkout")}
                   className="w-full bg-black text-white py-3.5 font-bold text-sm tracking-wider rounded-xl hover:bg-zinc-800 transition-all duration-300 active:scale-[0.98] shadow-md hover:shadow-xl"
                 >
-                  Checkout
+                  Төлбөр төлөх
                 </button>
-
-                {/* Trust badges */}
-                <div className="space-y-2 pt-1">
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <Shield size={14} className="shrink-0" />
-                    <span>Secure checkout with SSL encryption</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <Truck size={14} className="shrink-0" />
-                    <span>Free shipping on orders over ₮100</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <RotateCcw size={14} className="shrink-0" />
-                    <span>30-day hassle-free returns</span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
